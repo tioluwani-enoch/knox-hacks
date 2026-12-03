@@ -1,13 +1,59 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { apply, site } from "../content";
 import { Reveal } from "./motion";
 import { Container, Eyebrow } from "./ui";
 
-type Status = "idle" | "submitting" | "done" | "invalid" | "error";
+type Status = "idle" | "submitting" | "done" | "invalid" | "captcha" | "error";
+
+/** Subset of the Turnstile API this form uses. */
+type TurnstileApi = {
+  render: (target: HTMLElement, options: Record<string, unknown>) => string;
+  reset: (widgetId?: string) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const LOCAL_QUEUE_KEY = "knoxhacks:notify-queue";
+const TURNSTILE_SRC =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+/** Load Turnstile once per page, even if the form mounts twice. */
+function loadTurnstile(): Promise<TurnstileApi> {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      `script[src="${TURNSTILE_SRC}"]`,
+    );
+    const script = existing ?? document.createElement("script");
+
+    script.addEventListener(
+      "load",
+      () => {
+        if (window.turnstile) resolve(window.turnstile);
+        else reject(new Error("Turnstile missing after load"));
+      },
+      { once: true },
+    );
+    script.addEventListener(
+      "error",
+      () => reject(new Error("Turnstile failed to load")),
+      { once: true },
+    );
+
+    if (!existing) {
+      script.src = TURNSTILE_SRC;
+      script.async = true;
+      script.defer = true;
+      document.head.append(script);
+    }
+  });
+}
 
 export function Notify({
   headingLevel = "h2",
@@ -17,7 +63,48 @@ export function Notify({
 }) {
   const Heading = headingLevel;
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [token, setToken] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    loadTurnstile()
+      .then((turnstile) => {
+        if (cancelled || !widgetRef.current || widgetId.current) return;
+        widgetId.current = turnstile.render(widgetRef.current, {
+          sitekey: site.turnstileSiteKey,
+          action: "notify",
+          theme: "dark",
+          callback: (value: string) => {
+            setToken(value);
+            setStatus((current) =>
+              current === "captcha" || current === "error" ? "idle" : current,
+            );
+          },
+          "expired-callback": () => setToken(""),
+          "error-callback": () => setToken(""),
+        });
+      })
+      // If Turnstile can't load the form still reports the failure honestly
+      // instead of claiming a signup succeeded.
+      .catch(() => setStatus("error"));
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /** Tokens are single-use, so every attempt needs a fresh challenge. */
+  function resetChallenge() {
+    setToken("");
+    if (widgetId.current && window.turnstile) {
+      window.turnstile.reset(widgetId.current);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,31 +115,18 @@ export function Notify({
       return;
     }
 
-    setStatus("submitting");
-
-    // No endpoint yet: the Cloudflare Worker + D1 table are next.
-    // Until then the address is queued locally so the form stays demoable.
-    if (!site.applyEndpoint) {
-      try {
-        const stored = window.localStorage.getItem(LOCAL_QUEUE_KEY);
-        const queue: string[] = stored ? (JSON.parse(stored) as string[]) : [];
-        window.localStorage.setItem(
-          LOCAL_QUEUE_KEY,
-          JSON.stringify([...queue, value]),
-        );
-      } catch {
-        // Private browsing or storage disabled — the UI still confirms.
-      }
-      setStatus("done");
-      setEmail("");
+    if (!token) {
+      setStatus("captcha");
       return;
     }
+
+    setStatus("submitting");
 
     try {
       const response = await fetch(site.applyEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value }),
+        body: JSON.stringify({ email: value, token, company, source: "home" }),
       });
 
       if (!response.ok) {
@@ -61,8 +135,11 @@ export function Notify({
 
       setStatus("done");
       setEmail("");
+      setCompany("");
+      resetChallenge();
     } catch {
       setStatus("error");
+      resetChallenge();
     }
   }
 
@@ -144,15 +221,30 @@ export function Notify({
                   </button>
                 </div>
 
+                {/* Turnstile mounts here. Managed mode usually needs no click. */}
+                <div ref={widgetRef} className="mt-3 min-h-[65px]" />
+
                 {/* Honeypot: real people never fill this. */}
                 <div aria-hidden="true" className="absolute -left-[9999px]">
                   <label htmlFor="notify-company">Company</label>
-                  <input id="notify-company" name="company" tabIndex={-1} autoComplete="off" />
+                  <input
+                    id="notify-company"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={company}
+                    onChange={(event) => setCompany(event.target.value)}
+                  />
                 </div>
 
                 {status === "invalid" ? (
                   <p role="alert" className="mt-3 text-xs text-gold-soft">
                     {apply.errorInvalid}
+                  </p>
+                ) : null}
+                {status === "captcha" ? (
+                  <p role="alert" className="mt-3 text-xs text-gold-soft">
+                    {apply.errorCaptcha}
                   </p>
                 ) : null}
                 {status === "error" ? (

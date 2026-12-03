@@ -1,15 +1,33 @@
 {
-  // KnoxHacks 2027 — static SPA on Cloudflare Workers with static assets.
-  // `single-page-application` makes every unmatched path return index.html with
-  // a 200, which is what react-router needs for deep links like /code-of-conduct.
+  // KnoxHacks 2027 — static SPA plus one API route on Cloudflare Workers.
+  //
+  // `single-page-application` returns index.html with a 200 for unmatched paths,
+  // which is what react-router needs for deep links like /code-of-conduct.
   // Do NOT re-add public/_redirects: Workers rejects the Pages-style
   // `/* /index.html 200` rule as an infinite loop (error 100324) and the
   // deploy fails.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "knox-hacks",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-12-03",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    // Only API calls invoke the Worker; every page and asset is served directly.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGeu4JRc4_OVY83o",
+    // Turnstile reports the frontend hostname it issued the token for; anything
+    // not listed here is rejected. Local hostnames live in .dev.vars only.
+    "TURNSTILE_HOSTNAMES": "knoxhacks.com,www.knoxhacks.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "knoxhacks-notify",
+      // Replace with the id printed by `wrangler d1 create knoxhacks-notify`.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
 }

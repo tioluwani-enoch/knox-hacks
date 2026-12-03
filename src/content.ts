@@ -23,11 +23,10 @@ export const site = {
   domainUrl: "https://knoxhacks.com",
   instagramHandle: "@knox.hacks",
   instagramUrl: "https://www.instagram.com/knox.hacks/",
-  /**
-   * Notify-me endpoint. Empty until the Cloudflare Worker + D1 table ship.
-   * When it lands, set this to "/api/notify" and the form posts for real.
-   */
-  applyEndpoint: "",
+  /** Notify-me endpoint, served by the Worker in worker/index.ts. */
+  applyEndpoint: "/api/notify",
+  /** Public Turnstile site key. The secret lives in the Worker's env, never here. */
+  turnstileSiteKey: "0x4AAAAAAGeu4JRc4_OVY83o",
   /** Official knoxhacks@knox.edu request is still in progress. */
   contactEmail: "",
 };
@@ -411,6 +410,8 @@ export const apply = {
   successTitle: "You're on the list.",
   successBody: "We'll email you when registration opens. Watch your inbox in early spring.",
   errorInvalid: "That email doesn't look right — check it and try again.",
+  errorCaptcha:
+    "Hold on a second — the spam check hasn't finished. Give it a moment and try again.",
   errorGeneric: "Something went wrong on our end. Try again in a moment.",
   footnote: "Prefer social? Updates also go out on Instagram.",
 } as const;
