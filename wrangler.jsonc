@@ -26,8 +26,8 @@
     {
       "binding": "DB",
       "database_name": "knoxhacks-notify",
-      // Created in the Cloudflare dashboard as `knoxhacks-notify`.
-      "database_id": "556407c2-f216-46c5-8eea-ee49a77eebc9"
+      // Created in the KnoxHacks Cloudflare account as `knoxhacks-notify`.
+      "database_id": "44a08ba5-06ce-413a-85f2-a6950f40b98f"
     }
   ]
 }
