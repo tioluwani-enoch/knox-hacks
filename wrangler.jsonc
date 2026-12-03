@@ -26,8 +26,8 @@
     {
       "binding": "DB",
       "database_name": "knoxhacks-notify",
-      // Replace with the id printed by `wrangler d1 create knoxhacks-notify`.
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      // Created in the Cloudflare dashboard as `knoxhacks-notify`.
+      "database_id": "556407c2-f216-46c5-8eea-ee49a77eebc9"
     }
   ]
 }

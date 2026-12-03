@@ -27,8 +27,8 @@ export const site = {
   applyEndpoint: "/api/notify",
   /** Public Turnstile site key. The secret lives in the Worker's env, never here. */
   turnstileSiteKey: "0x4AAAAAAGeu4JRc4_OVY83o",
-  /** Official knoxhacks@knox.edu request is still in progress. */
-  contactEmail: "",
+  /** Official KnoxHacks address, active as of December 2026. */
+  contactEmail: "knoxhacks@knox.edu",
 };
 
 export const navLinks = [
@@ -423,9 +423,9 @@ export const contact = {
   cards: [
     {
       label: "Email",
-      value: "Coming soon",
-      note: "We're requesting an official KnoxHacks address. Until it's approved, reach us through Instagram.",
-      href: "",
+      value: site.contactEmail,
+      note: "The organizers read this inbox. Questions about attending, judging or sponsoring are all welcome.",
+      href: `mailto:${site.contactEmail}`,
     },
     {
       label: "Instagram",
