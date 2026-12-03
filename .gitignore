@@ -1,0 +1,20 @@
+# dependencies and build output
+node_modules
+dist
+dist-ssr
+
+# local editor / tooling
+.freebuff
+.vscode
+.idea
+.DS_Store
+*.log
+
+# uploaded reference material from chat (never commit)
+.cloud-attachments
+
+# secrets
+.env
+.env.*
+!.env.example
+*.local
