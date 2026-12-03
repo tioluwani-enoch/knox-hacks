@@ -1,0 +1,15 @@
+{
+  // KnoxHacks 2027 — static SPA on Cloudflare Workers with static assets.
+  // `single-page-application` makes every unmatched path return index.html with
+  // a 200, which is what react-router needs for deep links like /code-of-conduct.
+  // Do NOT re-add public/_redirects: Workers rejects the Pages-style
+  // `/* /index.html 200` rule as an infinite loop (error 100324) and the
+  // deploy fails.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "knox-hacks",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
