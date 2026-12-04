@@ -400,7 +400,7 @@ export const faq = {
 export const apply = {
   eyebrow: "Registration",
   title: "Be first to know when registration opens.",
-  lead: "Registration is not open yet. Leave your email and we will send one message when applications go live — nothing else.",
+  lead: "Registration is not open yet. Leave your email and we will send a confirmation now, then one message when applications go live — nothing else.",
   fieldLabel: "Email address",
   placeholder: "you@knox.edu",
   button: "Notify me",
@@ -408,7 +408,8 @@ export const apply = {
   consent:
     "We use this address only to tell you when KnoxHacks registration opens. Not a registration — your spot is not reserved. Ask us to remove you at any time.",
   successTitle: "You're on the list.",
-  successBody: "We'll email you when registration opens. Watch your inbox in early spring.",
+  successBody:
+    "A confirmation is on its way to your inbox. We'll write again when registration opens — early spring.",
   errorInvalid: "That email doesn't look right — check it and try again.",
   errorCaptcha:
     "Hold on a second — the spam check hasn't finished. Give it a moment and try again.",

@@ -11,12 +11,21 @@
  * attempt.
  */
 
+import { sendConfirmation } from "./email";
+
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   TURNSTILE_SITE_KEY: string;
   TURNSTILE_HOSTNAMES: string;
   TURNSTILE_SECRET: string;
+  RESEND_API_KEY?: string;
+  MAIL_FROM?: string;
+}
+
+/** Only the part of ExecutionContext this Worker uses. */
+interface Context {
+  waitUntil(promise: Promise<unknown>): void;
 }
 
 const NOTIFY_PATH = "/api/notify";
@@ -97,7 +106,11 @@ function expectedHostnames(env: Env): Set<string> {
   );
 }
 
-async function handleNotify(request: Request, env: Env): Promise<Response> {
+async function handleNotify(
+  request: Request,
+  env: Env,
+  ctx: Context | undefined,
+): Promise<Response> {
   if (request.method !== "POST") {
     return new Response("Method not allowed", {
       status: 405,
@@ -179,26 +192,42 @@ async function handleNotify(request: Request, env: Env): Promise<Response> {
     }
   }
 
+  let inserted = false;
+
   try {
     // Re-subscribing is not an error: answer the same way either way so the
     // endpoint can't be used to test whether an address is already on the list.
-    await env.DB.prepare(
+    const result = await env.DB.prepare(
       "INSERT OR IGNORE INTO subscribers (email, source, ip_hash) VALUES (?, ?, ?)",
     )
       .bind(email, source, ipHash)
       .run();
+    inserted = (result.meta.changes ?? 0) > 0;
   } catch (error) {
     console.error("notify insert failed", error);
     return json({ error: "server-error" }, 500);
+  }
+
+  // One confirmation per new address. Re-subscribing stays silent so the same
+  // address can't be used to generate mail. The send runs after the response so
+  // a slow or failing provider never turns a save into an error.
+  if (inserted) {
+    const sending = sendConfirmation(env, email);
+    if (ctx) ctx.waitUntil(sending);
+    else await sending;
   }
 
   return json({ ok: true });
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx: Context,
+  ): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (pathname === NOTIFY_PATH) return handleNotify(request, env);
+    if (pathname === NOTIFY_PATH) return handleNotify(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

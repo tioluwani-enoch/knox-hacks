@@ -20,7 +20,10 @@
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGeu4JRc4_OVY83o",
     // Turnstile reports the frontend hostname it issued the token for; anything
     // not listed here is rejected. Local hostnames live in .dev.vars only.
-    "TURNSTILE_HOSTNAMES": "knoxhacks.com,www.knoxhacks.com"
+    "TURNSTILE_HOSTNAMES": "knoxhacks.com,www.knoxhacks.com",
+    // Sender for the signup confirmation. The domain must be verified in Resend
+    // first, or the provider rejects the send.
+    "MAIL_FROM": "KnoxHacks <hello@knoxhacks.com>"
   },
   "d1_databases": [
     {
