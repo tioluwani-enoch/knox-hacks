@@ -10,6 +10,7 @@ type Status = "idle" | "submitting" | "done" | "invalid" | "captcha" | "error";
 type TurnstileApi = {
   render: (target: HTMLElement, options: Record<string, unknown>) => string;
   reset: (widgetId?: string) => void;
+  remove: (widgetId?: string) => void;
 };
 
 declare global {
@@ -68,8 +69,12 @@ export function Notify({
   const [status, setStatus] = useState<Status>("idle");
   const widgetRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  // The success panel replaces the form and takes the widget's mount point with
+  // it, so the widget is rendered whenever the form is on screen.
+  const showForm = status !== "done";
 
   useEffect(() => {
+    if (!showForm) return;
     let cancelled = false;
 
     loadTurnstile()
@@ -95,8 +100,15 @@ export function Notify({
 
     return () => {
       cancelled = true;
+      // React can unmount this form on a route change. Turnstile keeps its own
+      // registry, so the widget has to be removed or it warns about a widget it
+      // can no longer find when the next one renders.
+      if (widgetId.current && window.turnstile) {
+        window.turnstile.remove(widgetId.current);
+      }
+      widgetId.current = null;
     };
-  }, []);
+  }, [showForm]);
 
   /** Tokens are single-use, so every attempt needs a fresh challenge. */
   function resetChallenge() {
@@ -105,6 +117,7 @@ export function Notify({
       window.turnstile.reset(widgetId.current);
     }
   }
+
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
