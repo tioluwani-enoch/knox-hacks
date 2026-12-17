@@ -1,0 +1,9 @@
+# Security headers for every static asset, read by Cloudflare Workers static assets.
+# The API route sets its own content-type and cache-control; these are additive and safe there too.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: frame-ancestors 'self'
