@@ -109,7 +109,7 @@ export const home = {
   tracksPreview: {
     eyebrow: "Challenge tracks",
     title: "A track is a category, not an assignment.",
-    lead: "Pick the problem inside it. Build software, hardware, or a tested concept — the six working themes are below.",
+    lead: "Pick the problem inside it. Build software or a prototype with no code at all — the six working themes are below.",
     cta: { label: "See all six tracks", href: "/tracks" },
   },
   involved: {
@@ -177,7 +177,7 @@ export const about = {
 export const tracks = {
   eyebrow: "Challenge tracks",
   title: "Six tracks. Pick your problem.",
-  lead: "A track is a category, not an assignment. You choose the specific problem inside it, and you can build software, hardware or a prototype with no code at all.",
+  lead: "A track is a category, not an assignment. You choose the specific problem inside it, and you can build software or a prototype with no code at all.",
   note: "Track names are a working list and may change before registration opens. Final track descriptions will be published with the schedule.",
   items: [
     {
@@ -341,7 +341,7 @@ export const becomeSponsor = {
     },
     {
       title: "In-kind support counts",
-      body: "Hardware, platform credits, food, printing and swag are as useful as funding — and often easier to approve.",
+      body: "Platform credits, food, printing and swag are as useful as funding — and often easier to approve.",
     },
   ],
   note: "Tiers, benefits and amounts are being finalized with the Career Center. Ask for the sponsorship package and we will send the current version.",
@@ -372,7 +372,7 @@ export const faq = {
     },
     {
       q: "What do I actually build?",
-      a: "Something inside one of the six tracks. A working prototype is the goal — software, hardware, or a designed and tested concept — and you choose the specific problem.",
+      a: "Something inside one of the six tracks. A working prototype is the goal — software, or a designed and tested concept — and you choose the specific problem.",
     },
     {
       q: "Do I have to stay overnight?",
