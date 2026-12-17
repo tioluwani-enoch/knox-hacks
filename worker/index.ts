@@ -21,6 +21,8 @@ interface Env {
   TURNSTILE_SECRET: string;
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
+  DISCORD_WEBHOOK_URL?: string;
+  WEBHOOK_SECRET?: string;
 }
 
 /** Only the part of ExecutionContext this Worker uses. */
@@ -29,6 +31,7 @@ interface Context {
 }
 
 const NOTIFY_PATH = "/api/notify";
+const DISCORD_HOOK_PATH = "/api/hook/discord";
 /** Must match `data-action` / `action` on the frontend widget. */
 const TURNSTILE_ACTION = "notify";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -104,6 +107,67 @@ function expectedHostnames(env: Env): Set<string> {
       .map((hostname) => hostname.trim().toLowerCase())
       .filter(Boolean),
   );
+}
+
+/**
+ * Relay for Cloudflare's webhook payload: the Workers Issues automation posts
+ * `{ text, ... }` here, but Discord only accepts `{ content }`. Authentication
+ * is the shared secret Cloudflare sends in the `cf-webhook-auth` header (the
+ * "Webhook secret" field on the destination).
+ */
+async function handleDiscordHook(
+  request: Request,
+  env: Env,
+): Promise<Response> {
+  if (request.method !== "POST") {
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: { allow: "POST" },
+    });
+  }
+
+  const expected = env.WEBHOOK_SECRET ?? "";
+  const given = request.headers.get("cf-webhook-auth") ?? "";
+  if (!expected || given !== expected) {
+    return json({ error: "forbidden" }, 403);
+  }
+
+  const target = env.DISCORD_WEBHOOK_URL ?? "";
+  if (!target) {
+    console.error(new Error("DISCORD_WEBHOOK_URL is not set; dropping alert"));
+    return json({ error: "not-configured" }, 500);
+  }
+
+  const raw = await request.text();
+  let message = raw;
+  try {
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const text = parsed.text ?? parsed.title ?? parsed.summary ?? parsed.message;
+    if (typeof text === "string" && text.trim()) message = text;
+  } catch {
+    // Not JSON: forward the raw body.
+  }
+  if (!message.trim()) message = "Cloudflare alert (empty payload)";
+
+  try {
+    const response = await fetch(target, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        content: message.slice(0, 1900),
+        allowed_mentions: { parse: [] },
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) {
+      console.error(new Error(`discord webhook rejected: ${response.status}`));
+      return json({ error: "relay-failed" }, 502);
+    }
+    return json({ ok: true });
+  } catch (error) {
+    console.error(error);
+    return json({ error: "relay-failed" }, 502);
+  }
 }
 
 async function handleNotify(
@@ -228,6 +292,7 @@ export default {
   ): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === NOTIFY_PATH) return handleNotify(request, env, ctx);
+    if (pathname === DISCORD_HOOK_PATH) return handleDiscordHook(request, env);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;
