@@ -18,6 +18,9 @@ dist-ssr
 .env.*
 !.env.example
 *.local
+# exported subscriber lists contain personal data — never commit
+subscribers-*.csv
+
 # Wrangler local secrets and state
 .dev.vars
 .wrangler

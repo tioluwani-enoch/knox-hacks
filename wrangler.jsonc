@@ -25,6 +25,14 @@
     // first, or the provider rejects the send.
     "MAIL_FROM": "KnoxHacks <noreply@knoxhacks.com>"
   },
+  // Workers Issues groups production failures (5xx responses, uncaught errors,
+  // console.error logs) so the dashboard can list them and an automation can
+  // send them somewhere. Without this line a deploy turns Issues off.
+  "observability": {
+    "issues": {
+      "enabled": true
+    }
+  },
   "d1_databases": [
     {
       "binding": "DB",
