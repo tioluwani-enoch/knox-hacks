@@ -8,7 +8,7 @@
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const REPLY_TO = "knoxhacks@knox.edu";
-const FALLBACK_FROM = "KnoxHacks <hello@knoxhacks.com>";
+const FALLBACK_FROM = "KnoxHacks <noreply@knoxhacks.com>";
 
 export interface EmailEnv {
   RESEND_API_KEY?: string;

@@ -23,7 +23,7 @@
     "TURNSTILE_HOSTNAMES": "knoxhacks.com,www.knoxhacks.com",
     // Sender for the signup confirmation. The domain must be verified in Resend
     // first, or the provider rejects the send.
-    "MAIL_FROM": "KnoxHacks <hello@knoxhacks.com>"
+    "MAIL_FROM": "KnoxHacks <noreply@knoxhacks.com>"
   },
   "d1_databases": [
     {
