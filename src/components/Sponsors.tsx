@@ -18,9 +18,9 @@ export function Sponsors() {
               <p className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase text-gold/80">
                 {supporter.kind}
               </p>
-              <h3 className="mt-2 font-display text-xl font-semibold text-cream">
+              <h2 className="mt-2 font-display text-xl font-semibold text-cream">
                 {supporter.name}
-              </h3>
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-sand/90">
                 {supporter.detail}
               </p>

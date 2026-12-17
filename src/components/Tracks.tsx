@@ -21,9 +21,9 @@ export function Tracks() {
                 </span>
                 <Pill tone="muted">Coming soon</Pill>
               </div>
-              <h3 className="relative mt-4 font-display text-xl font-semibold text-cream">
+              <h2 className="relative mt-4 font-display text-xl font-semibold text-cream">
                 {track.name}
-              </h3>
+              </h2>
               <p className="relative mt-2 text-sm leading-relaxed text-sand/90">
                 {track.summary}
               </p>

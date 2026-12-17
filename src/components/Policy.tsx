@@ -16,9 +16,9 @@ export function CodeOfConduct() {
           {codeOfConduct.sections.map((section, index) => (
             <Reveal key={section.heading} delay={index * 60}>
               <div className="border-l-2 border-purple-light/40 pl-5">
-                <h3 className="font-display text-lg font-semibold text-cream">
+                <h2 className="font-display text-lg font-semibold text-cream">
                   {section.heading}
-                </h3>
+                </h2>
                 <p className="mt-2 text-sm leading-relaxed text-sand/90">
                   {section.body}
                 </p>
@@ -43,20 +43,22 @@ export function Rules() {
 
         <dl className="mt-10 divide-y divide-cream/10 border-y border-cream/10">
           {rules.items.map((item, index) => (
-            <Reveal key={item.term} delay={Math.min(index, 6) * 40}>
-              <div className="grid gap-1.5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                <dt className="text-sm font-semibold text-cream">{item.term}</dt>
-                <dd className="text-sm leading-relaxed text-sand/90">
-                  {item.detail}
-                </dd>
-              </div>
+            <Reveal
+              key={item.term}
+              delay={Math.min(index, 6) * 40}
+              className="grid gap-1.5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6"
+            >
+              <dt className="text-sm font-semibold text-cream">{item.term}</dt>
+              <dd className="text-sm leading-relaxed text-sand/90">
+                {item.detail}
+              </dd>
             </Reveal>
           ))}
         </dl>
 
-        <h3 className="mt-12 font-display text-xl font-semibold text-cream">
+        <h2 className="mt-12 font-display text-xl font-semibold text-cream">
           {rules.judging.title}
-        </h3>
+        </h2>
         <Reveal>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {rules.judging.criteria.map((criterion) => (

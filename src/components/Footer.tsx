@@ -23,9 +23,9 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footer.columns.map((column) => (
               <div key={column.title}>
-                <h3 className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase text-cream/60">
+                <h2 className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase text-cream/60">
                   {column.title}
-                </h3>
+                </h2>
                 <ul className="mt-3 space-y-2">
                   {column.links.map((link) => (
                     <li key={link.href + link.label}>
@@ -44,10 +44,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-cream/10 pt-6">
-          <p className="text-xs leading-relaxed text-sand/55">
+          <p className="text-xs leading-relaxed text-sand/65">
             {footer.disclaimer}
           </p>
-          <p className="mt-4 text-xs text-sand/45">
+          <p className="mt-4 text-xs text-sand/65">
             © {site.year} KnoxHacks · Built by the Technology &amp; Registration
             team · {site.domain}
           </p>

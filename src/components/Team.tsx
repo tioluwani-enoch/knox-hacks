@@ -12,9 +12,9 @@ export function Team() {
           <Reveal key={group.name} delay={index * 70} className="h-full">
             <Card className="hover:border-gold/25">
               <Monogram label={group.name} />
-              <h3 className="mt-4 font-display text-lg leading-snug font-semibold text-cream">
+              <h2 className="mt-4 font-display text-lg leading-snug font-semibold text-cream">
                 {group.name}
-              </h3>
+              </h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-sand/90">
                 {group.blurb}
               </p>

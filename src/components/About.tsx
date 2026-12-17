@@ -11,9 +11,9 @@ export function About() {
         {[about.mission, about.vision].map((card, index) => (
           <Reveal key={card.heading} delay={index * 90} className="h-full">
             <Card tone="ink" padding="lg" interactive={false} className="hover:border-gold/25">
-              <h3 className="font-display text-xl font-semibold text-gold-soft">
+              <h2 className="font-display text-xl font-semibold text-gold-soft">
                 {card.heading}
-              </h3>
+              </h2>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-sand">
                 {card.body}
               </p>
@@ -29,9 +29,9 @@ export function About() {
               <span className="font-display text-sm font-semibold text-purple-light">
                 0{index + 1}
               </span>
-              <h3 className="mt-3 font-display text-lg font-semibold text-cream">
+              <h2 className="mt-3 font-display text-lg font-semibold text-cream">
                 {pillar.title}
-              </h3>
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-sand/90">
                 {pillar.body}
               </p>
@@ -42,9 +42,9 @@ export function About() {
 
       <Reveal className="mt-12">
         <Card tone="purple" padding="xl" interactive={false}>
-          <h3 className="font-display text-lg font-semibold text-cream">
+          <h2 className="font-display text-lg font-semibold text-cream">
             Who this weekend is for
-          </h3>
+          </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {about.forWho.map((item) => (
               <li key={item} className="flex gap-3 text-sm leading-relaxed text-sand">

@@ -16,9 +16,9 @@ export function Schedule() {
           <Reveal key={day.day} delay={index * 110} className="h-full">
             <Card tone="deeper" className="hover:border-gold/25" padding="lg">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-cream/10 pb-4">
-                <h3 className="font-display text-2xl font-semibold text-cream">
+                <h2 className="font-display text-2xl font-semibold text-cream">
                   {day.day}
-                </h3>
+                </h2>
                 <p className="text-xs font-semibold tracking-[0.14em] uppercase text-gold/80">
                   {day.label}
                 </p>

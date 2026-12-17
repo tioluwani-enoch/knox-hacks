@@ -186,9 +186,9 @@ export function Notify({
                     <path d="M4 12.5l5 5L20 6.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3 className="mt-4 font-display text-xl font-semibold text-cream">
+                <h2 className="mt-4 font-display text-xl font-semibold text-cream">
                   {apply.successTitle}
-                </h3>
+                </h2>
                 <p className="mt-2 text-sm leading-relaxed text-sand">
                   {apply.successBody}
                 </p>
