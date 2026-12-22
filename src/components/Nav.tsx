@@ -76,8 +76,8 @@ export function Nav() {
                 {link.label}
               </NavLink>
             ))}
-            <Button href="/apply" size="sm">
-              Get notified
+            <Button href="/register" size="sm">
+              Register
             </Button>
           </nav>
 
@@ -118,8 +118,8 @@ export function Nav() {
                   {link.label}
                 </NavLink>
               ))}
-              <Button href="/apply" onClick={() => setOpen(false)} className="mt-3 w-full">
-                Get notified
+              <Button href="/register" onClick={() => setOpen(false)} className="mt-3 w-full">
+                Register
               </Button>
             </nav>
           </Container>

@@ -70,15 +70,25 @@ function doPost(e) {
       if (existingRow > 0) existingRow += 1; // range starts at row 2
     }
 
+    // Update: replace only the columns present in the record so organizer
+    // columns (status, notes…) keep the values the registration lead typed.
+    if (existingRow > 0) {
+      const current = sheet.getRange(existingRow, 1, 1, headers.length).getValues()[0];
+      const merged = headers.map(function (key, index) {
+        if (Object.prototype.hasOwnProperty.call(record, key)) {
+          const value = record[key];
+          return value === undefined || value === null ? '' : value;
+        }
+        return current[index];
+      });
+      sheet.getRange(existingRow, 1, 1, headers.length).setValues([merged]);
+      return reply({ ok: true, updated: true });
+    }
+
     const values = headers.map(function (key) {
       const value = record[key];
       return value === undefined || value === null ? '' : value;
     });
-
-    if (existingRow > 0) {
-      sheet.getRange(existingRow, 1, 1, headers.length).setValues([values]);
-      return reply({ ok: true, updated: true });
-    }
 
     sheet.appendRow(values);
     return reply({ ok: true });

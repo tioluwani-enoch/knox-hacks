@@ -1,60 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { apply, site } from "../content";
+import { loadTurnstile } from "../lib/turnstile";
 import { Reveal } from "./motion";
 import { Container, Eyebrow } from "./ui";
 
 type Status = "idle" | "submitting" | "done" | "invalid" | "captcha" | "error";
 
-/** Subset of the Turnstile API this form uses. */
-type TurnstileApi = {
-  render: (target: HTMLElement, options: Record<string, unknown>) => string;
-  reset: (widgetId?: string) => void;
-  remove: (widgetId?: string) => void;
-};
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
-
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TURNSTILE_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-/** Load Turnstile once per page, even if the form mounts twice. */
-function loadTurnstile(): Promise<TurnstileApi> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-
-  return new Promise((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>(
-      `script[src="${TURNSTILE_SRC}"]`,
-    );
-    const script = existing ?? document.createElement("script");
-
-    script.addEventListener(
-      "load",
-      () => {
-        if (window.turnstile) resolve(window.turnstile);
-        else reject(new Error("Turnstile missing after load"));
-      },
-      { once: true },
-    );
-    script.addEventListener(
-      "error",
-      () => reject(new Error("Turnstile failed to load")),
-      { once: true },
-    );
-
-    if (!existing) {
-      script.src = TURNSTILE_SRC;
-      script.async = true;
-      script.defer = true;
-      document.head.append(script);
-    }
-  });
-}
 
 export function Notify({
   headingLevel = "h2",

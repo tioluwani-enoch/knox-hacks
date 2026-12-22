@@ -1,4 +1,4 @@
-import { codeOfConduct, rules } from "../content";
+import { codeOfConduct, privacy, rules } from "../content";
 import { Reveal } from "./motion";
 import { Section, SectionHead } from "./ui";
 
@@ -29,6 +29,37 @@ export function CodeOfConduct() {
 
         <p className="mt-10 rounded-xl border border-gold/25 bg-gold/5 p-5 text-sm leading-relaxed text-sand/90">
           {codeOfConduct.note}
+        </p>
+      </div>
+    </Section>
+  );
+}
+
+export function PrivacyNotice() {
+  return (
+    <Section id="privacy" tone="purple">
+      <div className="max-w-3xl">
+        <SectionHead eyebrow={privacy.eyebrow} title={privacy.title} lead={privacy.intro} />
+
+        <div className="mt-10 space-y-7">
+          {privacy.sections.map((section, index) => (
+            <Reveal key={section.heading} delay={index * 50}>
+              <div className="border-l-2 border-purple-light/40 pl-5">
+                <h2 className="font-display text-lg font-semibold text-cream">
+                  {section.heading}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-sand/90">
+                  {section.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <p className="mt-8 text-sm leading-relaxed text-sand/80">{privacy.contact}</p>
+
+        <p className="mt-8 rounded-xl border border-gold/25 bg-gold/5 p-5 text-sm leading-relaxed text-sand/90">
+          {privacy.note}
         </p>
       </div>
     </Section>

@@ -11,6 +11,8 @@ import {
   ContactPage,
   FaqPage,
   NotFoundPage,
+  PrivacyPage,
+  RegisterPage,
   RulesPage,
   SchedulePage,
   SponsorsPage,
@@ -29,10 +31,12 @@ const ROUTES: { path: string; title: string; element: ReactElement }[] = [
   { path: "/team", title: `Organizing team — ${SUFFIX}`, element: <TeamPage /> },
   { path: "/sponsors", title: `Sponsors & sponsorship — ${SUFFIX}`, element: <SponsorsPage /> },
   { path: "/faq", title: `FAQ — ${SUFFIX}`, element: <FaqPage /> },
+  { path: "/register", title: `Register — ${SUFFIX}`, element: <RegisterPage /> },
   { path: "/apply", title: `Get notified — ${SUFFIX}`, element: <ApplyPage /> },
   { path: "/contact", title: `Contact — ${SUFFIX}`, element: <ContactPage /> },
   { path: "/code-of-conduct", title: `Code of Conduct — ${SUFFIX}`, element: <ConductPage /> },
   { path: "/rules", title: `Rules & eligibility — ${SUFFIX}`, element: <RulesPage /> },
+  { path: "/privacy", title: `Privacy notice — ${SUFFIX}`, element: <PrivacyPage /> },
 ];
 
 /** Reset to the top on navigation, or to the anchor when a link has a hash. */

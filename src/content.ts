@@ -25,6 +25,8 @@ export const site = {
   instagramUrl: "https://www.instagram.com/knox.hacks/",
   /** Notify-me endpoint, served by the Worker in worker/index.ts. */
   applyEndpoint: "/api/notify",
+  /** Registration endpoint, served by the Worker in worker/index.ts. */
+  registerEndpoint: "/api/register",
   /** Public Turnstile site key. The secret lives in the Worker's env, never here. */
   turnstileSiteKey: "0x4AAAAAAGeu4JRc4_OVY83o",
   /** Official KnoxHacks address, active as of December 2026. */
@@ -44,7 +46,7 @@ export const hero = {
   eyebrow: "Knox College's first hackathon",
   title: "Build something real in 24 hours.",
   lead: "KnoxHacks is an interdisciplinary sprint where students turn an idea into a working prototype. Bring your major, bring your curiosity — you do not need to be a programmer to take part.",
-  primaryCta: { label: "Get notified", href: "/apply" },
+  primaryCta: { label: "Register", href: "/register" },
   secondaryCta: { label: "See the tracks", href: "/tracks" },
   stats: [
     { value: "24", label: "Hours to build" },
@@ -118,8 +120,8 @@ export const home = {
     items: [
       {
         title: "Hack with us",
-        body: "Students from any major and any experience level. Registration is not open yet — join the list and we'll tell you the day it is.",
-        cta: { label: "Get notified", href: "/apply" },
+        body: "Students from any major and any experience level. Registration is open — fill in the form and we'll email your confirmation.",
+        cta: { label: "Register", href: "/register" },
       },
       {
         title: "Mentor or judge",
@@ -387,8 +389,8 @@ export const faq = {
       a: "Yes — meals and snacks across the weekend, including vegetarian, vegan and allergy-aware options. Final menus depend on catering and sponsorship.",
     },
     {
-      q: "When does registration open?",
-      a: "Not yet. Join the notify list and you will get one email when registration opens — no spam, and you can ask to be removed at any time.",
+      q: "How do I register?",
+      a: "Fill in the form at knoxhacks.com/register. It takes about two minutes, it is free, and you get a confirmation email straight away. Need to change an answer or cancel? Reply to that email and we will update or remove your registration.",
     },
     {
       q: "Can my company sponsor or send judges?",
@@ -398,18 +400,18 @@ export const faq = {
 } as const;
 
 export const apply = {
-  eyebrow: "Registration",
-  title: "Be first to know when registration opens.",
-  lead: "Registration is not open yet. Leave your email and we will send a confirmation now, then one message when applications go live — nothing else.",
+  eyebrow: "Updates",
+  title: "Get event updates by email.",
+  lead: "Registration is open — the form is at /register. Leave your email here if you also want updates before the event: one confirmation now, then only what you need to know.",
   fieldLabel: "Email address",
   placeholder: "you@knox.edu",
   button: "Notify me",
   submitting: "Saving…",
   consent:
-    "We use this address only to tell you when KnoxHacks registration opens. Not a registration — your spot is not reserved. Ask us to remove you at any time.",
+    "We use this address only for KnoxHacks updates. This is not a registration — to attend, fill in the form at /register. Ask us to remove you at any time.",
   successTitle: "You're on the list.",
   successBody:
-    "A confirmation is on its way to your inbox. We'll write again when registration opens — early spring.",
+    "A confirmation is on its way to your inbox. We'll write when the schedule and event details are final.",
   errorInvalid: "That email doesn't look right — check it and try again.",
   errorCaptcha:
     "Hold on a second — the spam check hasn't finished. Give it a moment and try again.",
@@ -552,7 +554,8 @@ export const footer = {
     {
       title: "Get involved",
       links: [
-        { href: "/apply", label: "Get notified" },
+        { href: "/register", label: "Register" },
+        { href: "/apply", label: "Get updates" },
         { href: "/team", label: "Organizing team" },
         { href: "/sponsors#become-a-sponsor", label: "Become a sponsor" },
         { href: "/contact", label: "Contact" },
@@ -563,8 +566,146 @@ export const footer = {
       links: [
         { href: "/code-of-conduct", label: "Code of Conduct" },
         { href: "/rules", label: "Rules & eligibility" },
+        { href: "/privacy", label: "Privacy notice" },
         { href: site.instagramUrl, label: "Instagram" },
       ],
     },
   ],
+} as const;
+
+export const register = {
+  eyebrow: "Registration",
+  title: "Save your spot at KnoxHacks 2027.",
+  lead: "Free to attend. The form takes about two minutes, and we email your confirmation straight away.",
+  note: "Dates and venue are still being confirmed. Registered students get the final details by email first.",
+  privacyLine: "We collect only what the event needs.",
+  optional: "Optional",
+  choose: "Choose one",
+  groupAbout: "About you",
+  groupExperience: "Experience and interests",
+  groupAccess: "Access and support",
+  groupAgreements: "Agreements",
+  labels: {
+    firstName: "First name",
+    lastName: "Last name",
+    email: "Email address",
+    school: "School or university",
+    studyLevel: "Level of study",
+    major: "Major or field of study",
+    gradYear: "Graduation year",
+    firstHackathon: "Is this your first hackathon?",
+    experience: "Technical experience",
+    tracks: "Tracks that interest you",
+    teamHelp: "Want help finding a team?",
+    accessibility: "Access needs or support requests",
+  },
+  placeholders: {
+    firstName: "Ada",
+    lastName: "Lovelace",
+    email: "you@knox.edu",
+    school: "Knox College",
+    major: "Computer Science",
+  },
+  hints: {
+    tracks: "Pick any that interest you. You can change your mind at the event.",
+    accessibility:
+      "Anything we should know so you can take part — mobility, food, quiet space or captioning. Only the organizers who need it see this.",
+  },
+  studyLevels: [
+    { value: "first-year", label: "First year" },
+    { value: "second-year", label: "Second year" },
+    { value: "third-year", label: "Third year" },
+    { value: "fourth-year", label: "Fourth year" },
+    { value: "graduate", label: "Graduate student" },
+    { value: "other", label: "Other" },
+  ],
+  gradYears: [
+    { value: "2026", label: "2026" },
+    { value: "2027", label: "2027" },
+    { value: "2028", label: "2028" },
+    { value: "2029", label: "2029" },
+    { value: "2030", label: "2030" },
+    { value: "2031 or later", label: "2031 or later" },
+  ],
+  firstHackathonOptions: [
+    { value: "yes", label: "Yes" },
+    { value: "no", label: "No" },
+    { value: "not-sure", label: "Not sure" },
+  ],
+  experienceOptions: [
+    { value: "none", label: "None yet" },
+    { value: "some", label: "Some experience" },
+    { value: "confident", label: "Confident" },
+  ],
+  teamHelpOptions: [
+    { value: "yes", label: "Yes, help me find a team" },
+    { value: "no", label: "No, I have a team or will find one" },
+  ],
+  consents: {
+    conductBefore: "I agree to follow the ",
+    conductLink: "Code of Conduct",
+    conductAfter: " and the event rules.",
+    privacyBefore: "I have read the ",
+    privacyLink: "privacy notice",
+    privacyAfter: ".",
+    photo:
+      "KnoxHacks may use photos from the event on its public channels. Leave unticked if you prefer not.",
+  },
+  button: "Submit registration",
+  submitting: "Sending…",
+  successTitle: "You're registered.",
+  successBody:
+    "A confirmation is on its way to your inbox. We'll email the schedule, check-in time and event details as they are confirmed.",
+  successEdit:
+    "Need to change an answer or withdraw? Reply to the confirmation email or write to knoxhacks@knox.edu.",
+  errorIntro: "Check the highlighted fields and try again.",
+  errors: {
+    firstName: "Enter your first name.",
+    lastName: "Enter your last name.",
+    email: "That email doesn't look right — check it and try again.",
+    school: "Enter your school or university.",
+    studyLevel: "Choose your level of study.",
+    conduct: "You need to agree to the Code of Conduct to register.",
+    privacy: "You need to acknowledge the privacy notice to register.",
+  },
+  errorCaptcha:
+    "Hold on a second — the spam check hasn't finished. Give it a moment and try again.",
+  errorRateLimited:
+    "Too many attempts from this network. Wait an hour and try again.",
+  errorGeneric: "Something went wrong on our end. Try again in a moment.",
+} as const;
+
+export const privacy = {
+  eyebrow: "Privacy notice",
+  title: "What we collect, and why.",
+  intro:
+    "KnoxHacks is run by students at Knox College. This notice explains what personal data we collect on this site and for registration, who can see it, and how to get it removed.",
+  note: "Draft — awaiting approval by the Executive Team. Wording may change before launch.",
+  sections: [
+    {
+      heading: "What we collect",
+      body: "Updates list: your email address, where you signed up, a hashed form of your IP address (used only to stop spam), and the time. Registration: your name, email, school, level of study and the optional answers you choose to give — major, graduation year, hackathon experience, tracks of interest, team preference and any access needs you tell us. We never ask for passwords, payment details, home address, government ID or medical records.",
+    },
+    {
+      heading: "Why we collect it",
+      body: "To run the event: confirm your place, email you event details, plan teams, workshops and food, and meet access needs. Optional answers help us plan and are never required.",
+    },
+    {
+      heading: "Where it is stored",
+      body: "Website forms send your answers over HTTPS to our Cloudflare Worker, which stores them in a Cloudflare D1 database. Registration answers are also copied to a Google Sheet shared only with named organizers. Email delivery runs through Resend.",
+    },
+    {
+      heading: "Who can see it",
+      body: "Named organizers only, approved by the Executive Team: the Technology & Registration lead, the registration lead and the reviewers they name. Organizers protect their accounts with two-factor authentication.",
+    },
+    {
+      heading: "How long we keep it",
+      body: "Until the retention date set by the Executive Team (proposed: within one year after the event). After that we delete or anonymize the records.",
+    },
+    {
+      heading: "Your choices",
+      body: "Optional questions and the photo consent are unticked or empty by default. You can ask to change or delete your data at any time by writing to knoxhacks@knox.edu or replying to your confirmation email. We do not sell data or share it with sponsors without your explicit consent.",
+    },
+  ],
+  contact: "Questions or requests: knoxhacks@knox.edu.",
 } as const;

@@ -62,14 +62,18 @@ The Sheet is a **one-way copy**. If a student asks to correct an answer, the Tec
 5. Send the web app URL to the Tech Lead. The Tech Lead stores it in Cloudflare as `SHEET_WEBHOOK_URL` (`npx wrangler secret put SHEET_WEBHOOK_URL`).
 6. Do not put the secret in the Sheet, in email or in chat channels with more than the Tech Lead and Sabina.
 
-## 7. What the Tech Team builds (when Program approves the fields)
+## 7. What the Tech Team built (2026-12-22)
 
-- [ ] D1 table `registrants` (migration `0002_registrants.sql`) with the approved columns, `status` and `synced_at`.
-- [ ] Worker route `POST /api/register`: validation, Turnstile (`action: "register"`), rate limit, duplicate handling, confirmation email, Sheet push.
-- [ ] Scheduled Worker job to retry rows where `synced_at IS NULL`.
-- [ ] `/register` page with the form and links to the Code of Conduct, rules and privacy notice.
-- [ ] `scripts/export-registrants.sh` (same pattern as `export-subscribers.sh`).
-- [ ] Test on `wrangler dev`: one valid signup, then check that one row arrives in a test Sheet owned by the Tech Team.
+Built with the proposed fields in deliverable 07; Program can still change the field list before launch.
+
+- [x] D1 table `registrants` (migration `0002_registrants.sql`) with a `status` column and `sheet_synced_at`.
+- [x] Worker route `POST /api/register`: full validation, Turnstile (`action: "register"`), honeypot, rate limit (10 per IP hash per hour), duplicate handling (same email updates the row, keeps the id), confirmation email, Sheet push.
+- [x] Scheduled Worker job (`*/10 * * * *`) to retry rows where `sheet_synced_at IS NULL`.
+- [x] `/register` page with the form and links to the Code of Conduct and the privacy notice; `/privacy` page added (draft wording).
+- [x] `scripts/export-registrants.sh` (same pattern as `export-subscribers.sh`).
+- [x] Tested on local `wrangler dev` with a mock webhook: 405, 400, 403, honeypot, valid signup, duplicate update, Sheet push, failed push retried by the scheduled job, client-side validation. `npm run build` passes.
+- [ ] Deployed and tested with the real Google Sheet (needs the web app URL and secrets, see §6).
+- [ ] Remote migration applied: `npx wrangler d1 execute knoxhacks-notify --remote --file migrations/0002_registrants.sql`.
 
 ## 8. Open questions for Executive and Program
 

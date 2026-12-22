@@ -3,7 +3,8 @@ import { BecomeSponsor } from "../components/BecomeSponsor";
 import { Contact } from "../components/Contact";
 import { Faq } from "../components/Faq";
 import { Notify } from "../components/Notify";
-import { CodeOfConduct, Rules } from "../components/Policy";
+import { CodeOfConduct, PrivacyNotice, Rules } from "../components/Policy";
+import { Register } from "../components/Register";
 import { Schedule } from "../components/Schedule";
 import { Sponsors } from "../components/Sponsors";
 import { Team } from "../components/Team";
@@ -54,6 +55,14 @@ export function ConductPage() {
 
 export function RulesPage() {
   return <Rules />;
+}
+
+export function RegisterPage() {
+  return <Register />;
+}
+
+export function PrivacyPage() {
+  return <PrivacyNotice />;
 }
 
 export function NotFoundPage() {

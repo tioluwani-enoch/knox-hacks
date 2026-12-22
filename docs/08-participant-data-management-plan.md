@@ -50,7 +50,7 @@ Rules:
 **Export**
 
 - Notify list: `./scripts/export-subscribers.sh` → `subscribers-YYYYMMDD.csv` (local, gitignored). Import the CSV into a Google Sheet and share with named organizers.
-- Registrations: the Google Sheet (live copy) → **File → Download → CSV**; or `./scripts/export-registrants.sh` from D1 (planned, deliverable 05 §7).
+- Registrations: the Google Sheet (live copy) → **File → Download → CSV**; or `./scripts/export-registrants.sh` from D1.
 
 **Backup**
 

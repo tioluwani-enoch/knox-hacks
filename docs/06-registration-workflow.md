@@ -71,7 +71,7 @@ Recommended minimal set: **Submitted → Accepted → Checked In**, plus Waitlis
 ## 7. Access and data
 
 - Access limited to named organizers approved by Executive; list kept in the handover guide.
-- Export to CSV for check-in and email: each registration is copied to a Google Sheet owned by the registration lead (deliverable 05); the Sheet can be downloaded as CSV. `scripts/export-registrants.sh` (planned) exports from the database.
+- Export to CSV for check-in and email: each registration is copied to a Google Sheet owned by the registration lead (deliverable 05); the Sheet can be downloaded as CSV. `scripts/export-registrants.sh` exports from the database.
 - See deliverable 07 for retention, deletion and the privacy checklist.
 
 ## 8. Testing checklist before launch
