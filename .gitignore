@@ -20,6 +20,7 @@ dist-ssr
 *.local
 # exported subscriber lists contain personal data — never commit
 subscribers-*.csv
+registrants-*.csv
 
 # Wrangler local secrets and state
 .dev.vars

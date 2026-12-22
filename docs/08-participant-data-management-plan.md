@@ -14,8 +14,8 @@
 | Data | Where it lives | Who can see it | Retention |
 |------|----------------|----------------|-----------|
 | Notify list: email, source, hashed IP, timestamp | Cloudflare D1 `knoxhacks-notify` → table `subscribers` | Tech Lead, approved organizers via Cloudflare or CSV export | Delete after the registration announcement is sent and bounces/removals handled (date set by Executive) |
-| Registration answers (when open) | Google Forms + its response Sheet (decision pending with Sabina, Dec 19 meeting) | Named organizers: Tech Lead, registration lead, Program reviewers as approved | Delete or anonymise after the event; exact date set by Executive |
-| Check-in status | Check-in list exported from the registration sheet | Check-in volunteers on the door | Same as registration data |
+| Registration answers (when open) | Cloudflare D1 `knoxhacks-notify` → table `registrants` (master copy), plus a live Google Sheet copy owned by the registration lead (deliverable 05) | Named organizers: Tech Lead, registration lead, Program reviewers as approved | Delete or anonymise after the event; exact date set by Executive |
+| Check-in status | Registration Sheet (organizer column) | Check-in volunteers on the door | Same as registration data |
 | Confirmation email address in Resend logs | Resend account (email delivery logs) | Account owners | Resend's own retention; see Resend dashboard |
 | Error alerts | Discord `#tech-alerts` channel via Workers Issues | Tech team members in that channel | Discord history; see note in §7 |
 
@@ -26,8 +26,8 @@ The IP address is never stored raw. The Worker hashes it with SHA-256 and keeps 
 | Role | Who | Access |
 |------|-----|--------|
 | Account owner | Tioluwani Enoch (Tech Lead) | Cloudflare account, Resend, domain, GitHub |
-| Registration lead | Sabina Stalbekova (or as assigned) | Google Form editor, response Sheet editor |
-| Registration reviewers | Program members named by Executive | Response Sheet — view only |
+| Registration lead | Sabina Stalbekova (or as assigned) | Registration Google Sheet editor; reads CSV exports |
+| Registration reviewers | Program members named by Executive | Registration Sheet — view only |
 | Organizer inbox | Arbata / `knoxhacks@knox.edu` | Receives replies, removal requests, form ownership |
 | Everyone else | — | No access |
 
@@ -50,12 +50,12 @@ Rules:
 **Export**
 
 - Notify list: `./scripts/export-subscribers.sh` → `subscribers-YYYYMMDD.csv` (local, gitignored). Import the CSV into a Google Sheet and share with named organizers.
-- Registrations: Google Sheets → **File → Download → CSV**.
+- Registrations: the Google Sheet (live copy) → **File → Download → CSV**; or `./scripts/export-registrants.sh` from D1 (planned, deliverable 05 §7).
 
 **Backup**
 
 - D1: Cloudflare keeps automatic point-in-time backups (Time Travel). Before any bulk change, export a CSV copy as well.
-- Google Sheet: version history is automatic; before big edits, use **File → Make a copy** as a snapshot.
+- Google Sheet: version history is automatic; before big edits, use **File → Make a copy** as a snapshot. The database copy in D1 is the master, so a Sheet problem never loses a registration.
 - A copy of both exports is kept by the Tech Lead until the retention date passes.
 
 **Recovery**
@@ -67,7 +67,7 @@ Rules:
 ## 6. Removal and correction requests
 
 - The site and confirmation email tell people to reply to `knoxhacks@knox.edu` (or write to it).
-- Organizers delete the row from D1 or the Sheet within 7 days and reply to confirm.
+- Organizers delete the row in D1 (Tech Lead) and in the Sheet (Sheet owner) within 7 days and reply to confirm.
 - Deletions from D1: `npx wrangler d1 execute knoxhacks-notify --remote --command "DELETE FROM subscribers WHERE email = '…'"`.
 - Keep a log of requests handled (date, what was deleted, by whom) — no copy of the deleted address.
 
@@ -81,6 +81,6 @@ Rules:
 ## 8. Open items for Executive
 
 - [ ] Confirm the retention period for notify list and registration data.
-- [ ] Confirm who reviews registration answers and on which account the form lives.
+- [ ] Confirm who reviews registration answers and on which Google account the registration Sheet lives.
 - [ ] Confirm which Knox office (if any) must approve the privacy notice.
 - [ ] Confirm the deletion-request window (proposed: 7 days).

@@ -2,7 +2,7 @@
 
 *Deliverable 06 · Technology & Registration · Draft as of 2026-12-17*
 
-**Status:** Draft for review with Program & Executive. The registration platform is not chosen yet (deliverable 05). This workflow is written so it works with MLH OrganizerHQ, MyMLH, or a small form on this site.
+**Status:** Draft for review with Program & Executive. The registration form will live on this site (custom form; see deliverable 05, 2026-12-22). The notify list stays separate.
 
 ## 1. Goal
 
@@ -23,7 +23,7 @@ Give a student a clear, short path from "I want to come" to "I am checked in at 
 
 | # | Step | Who | Where |
 |---|------|-----|-------|
-| 1 | Student opens the registration page | Student | `/register` (or platform link) |
+| 1 | Student opens the registration page | Student | `/register` |
 | 2 | Reads what the event is and what they need | Student | Registration page |
 | 3 | Fills the form | Student | Form fields from deliverable 07 |
 | 4 | Reads consent and privacy notice | Student | Form footer |
@@ -71,7 +71,7 @@ Recommended minimal set: **Submitted → Accepted → Checked In**, plus Waitlis
 ## 7. Access and data
 
 - Access limited to named organizers approved by Executive; list kept in the handover guide.
-- Export to CSV for check-in and email: `scripts/export-subscribers.sh` already does this for the notify list; the same pattern works for registrations.
+- Export to CSV for check-in and email: each registration is copied to a Google Sheet owned by the registration lead (deliverable 05); the Sheet can be downloaded as CSV. `scripts/export-registrants.sh` (planned) exports from the database.
 - See deliverable 07 for retention, deletion and the privacy checklist.
 
 ## 8. Testing checklist before launch
